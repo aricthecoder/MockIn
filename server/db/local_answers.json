@@ -1,0 +1,14 @@
+[
+  {
+    "mockIdRef": "1af64bf8-011b-4f47-99e6-b84dea4d060c",
+    "question": "In your 'CineSlot' project, you mentioned implementing Pessimistic Locking to manage seat bookings. Could you explain why you chose this approach over Optimistic Locking for this specific use case, and how you ensured that your Node.js backend handles these database transactions efficiently without causing significant latency for the user?",
+    "correctAns": "I chose Pessimistic Locking because, in a high-concurrency movie booking scenario, the 'race condition' risk is high; we cannot allow two users to secure the same seat simultaneously. While Optimistic Locking is more performant for read-heavy operations, it leads to frequent transaction rollbacks during high contention, creating a poor user experience. By using InnoDB's 'SELECT ... FOR UPDATE' within an ACID transaction, I ensure that the first request locks the row, forcing subsequent requests to wait until the lock is released or the TTL expires. To prevent performance bottlenecks, I kept the critical section within the transaction extremely short—only the necessary database updates were performed—and used a 10-minute TTL (Time-To-Live) mechanism to ensure that if a user abandons the flow, the lock is released automatically, preventing 'dead locks' and keeping the API responsive.",
+    "userAns": "In your 'CineSlot' project, you mentioned implementing Pessimistic Locking to manage seat bookings. Could you explain why you chose this approach over Optimistic Locking for this specific use case, and how you ensured that your Node.js backend handles these database transactions efficiently without causing significant latency for the user?",
+    "feedback": "You provided the question itself as the answer instead of providing a technical explanation. To improve this, you need to articulate the reasoning behind choosing Pessimistic Locking (e.g., high contention on popular movie seats leading to frequent retries in Optimistic Locking) and explain the technical implementation details in Node.js, such as using SQL 'SELECT ... FOR UPDATE' within a managed transaction block, database connection pooling, and keeping the transaction scope minimal to reduce latency.",
+    "rating": "1",
+    "userEmail": "mkumarpure@gmail.com",
+    "createdAt": "29-06-2026",
+    "audioPath": null,
+    "id": 1782720956914
+  }
+]
