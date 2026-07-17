@@ -214,7 +214,7 @@ const RecordAnswerSection = ({
       {loading && (
         <div className="fixed inset-0 bg-black/70 z-[9999] flex flex-col justify-center items-center">
           <Loader2 className="h-16 w-16 animate-spin text-white mb-4" />
-          <p className="text-white text-lg font-semibold">Saving your answer & uploading audio to Cloud...</p>
+          <p className="text-white text-lg font-semibold">Saving your answer...</p>
         </div>
       )}
       <div className="flex flex-col my-5 justify-center items-center bg-black rounded-lg p-5 w-full max-w-md">

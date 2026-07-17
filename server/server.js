@@ -81,11 +81,11 @@ function saveLocalAnswers(answers) {
 
 let useMockDatabaseFallback = false;
 
-// Quick database connection test at startup (with 2.5 seconds timeout)
+// Quick database connection test at startup (with 15 seconds timeout)
 console.log("Checking Neon Database connection...");
 try {
   const timeoutPromise = new Promise((_, reject) => 
-    setTimeout(() => reject(new Error('Neon Database connection timed out.')), 2500)
+    setTimeout(() => reject(new Error('Neon Database connection timed out.')), 15000)
   );
   
   const queryPromise = db.select().from(MockInterview).limit(1);

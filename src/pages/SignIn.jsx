@@ -1,53 +1,90 @@
 import React from 'react';
 import { SignIn } from '@clerk/react';
+import { Brain, Sparkles, MessageSquareCode, Activity, BarChart2 } from 'lucide-react';
 
 export default function SignInPage() {
   return (
-    <section className="bg-white">
-      <div className="lg:grid lg:min-h-screen lg:grid-cols-12">
-        <section className="relative flex h-32 items-end bg-gray-900 lg:col-span-5 lg:h-full xl:col-span-6">
-          <img
-            alt=""
-            src="https://images.unsplash.com/photo-1617195737496-bc30194e3a19?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=870&q=80"
-            className="absolute inset-0 h-full w-full object-cover opacity-80"
-          />
+    <section className="bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.12)] my-8">
+      <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[680px]">
+        {/* Left Visual Panel - Desktop Only */}
+        <section 
+          className="relative hidden lg:flex lg:col-span-6 flex-col justify-between p-12 bg-cover overflow-hidden"
+          style={{ 
+            backgroundImage: "url('/auth-bg.png')",
+            backgroundPosition: "right center" 
+          }}
+        >
+          {/* Subtle dark gradient overlay for text readability */}
+          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/40 via-transparent to-transparent pointer-events-none z-0"></div>
 
-          <div className="hidden lg:relative lg:block lg:p-12">
-            <a className="block text-white" href="#">
-              <span className="sr-only">Home</span>
-              <svg
-                className="h-8 sm:h-10"
-                viewBox="0 0 28 24"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M0.41 10.3847C1.14777 7.4194 2.85643 4.7861 5.2639 2.90424C7.6714 1.02234 10.6393 0 13.695 0C16.7507 0 19.7186 1.02234 22.1261 2.90424C24.5336 4.7861 26.2422 7.4194 26.98 10.3847H25.78C23.7557 10.3549 21.7729 10.9599 20.11 12.1147C20.014 12.1842 19.9138 12.2477 19.81 12.3047H19.67C19.5662 12.2477 19.466 12.1842 19.37 12.1147C17.6924 10.9866 15.7166 10.3841 13.695 10.3841C11.6734 10.3841 9.6976 10.9866 8.02 12.1147C7.924 12.1842 7.8238 12.2477 7.72 12.3047H7.58C7.4762 12.2477 7.376 12.1842 7.28 12.1147C5.6171 10.9599 3.6343 10.3549 1.61 10.3847H0.41ZM23.62 16.6547C24.236 16.175 24.9995 15.924 25.78 15.9447H27.39V12.7347H25.78C24.4052 12.7181 23.0619 13.146 21.95 13.9547C21.3243 14.416 20.5674 14.6649 19.79 14.6649C19.0126 14.6649 18.2557 14.416 17.63 13.9547C16.4899 13.1611 15.1341 12.7356 13.745 12.7356C12.3559 12.7356 11.0001 13.1611 9.86 13.9547C9.2343 14.416 8.4774 14.6649 7.7 14.6649C6.9226 14.6649 6.1657 14.416 5.54 13.9547C4.4144 13.1356 3.0518 12.7072 1.66 12.7347H0V15.9447H1.61C2.39051 15.924 3.154 16.175 3.77 16.6547C4.908 17.4489 6.2623 17.8747 7.65 17.8747C9.0377 17.8747 10.392 17.4489 11.53 16.6547C12.1468 16.1765 12.9097 15.9257 13.69 15.9447C14.4708 15.9223 15.2348 16.1735 15.85 16.6547C16.9901 17.4484 18.3459 17.8738 19.735 17.8738C21.1241 17.8738 22.4799 17.4484 23.62 16.6547ZM23.62 22.3947C24.236 21.915 24.9995 21.664 25.78 21.6847H27.39V18.4747H25.78C24.4052 18.4581 23.0619 18.886 21.95 19.6947C21.3243 20.156 20.5674 20.4049 19.79 20.4049C19.0126 20.4049 18.2557 20.156 17.63 19.6947C16.4899 18.9011 15.1341 18.4757 13.745 18.4757C12.3559 18.4757 11.0001 18.9011 9.86 19.6947C9.2343 20.156 8.4774 20.4049 7.7 20.4049C6.9226 20.4049 6.1657 20.156 5.54 19.6947C4.4144 18.8757 3.0518 18.4472 1.66 18.4747H0V21.6847H1.61C2.39051 21.664 3.154 21.915 3.77 22.3947C4.908 23.1889 6.2623 23.6147 7.65 23.6147C9.0377 23.6147 10.392 23.1889 11.53 22.3947C12.1468 21.9165 12.9097 21.6657 13.69 21.6847C14.4708 21.6623 15.2348 21.9135 15.85 22.3947C16.9901 23.1884 18.3459 23.6138 19.735 23.6138C21.1241 23.6138 22.4799 23.1884 23.62 22.3947Z"
-                  fill="currentColor"
-                />
-              </svg>
-            </a>
+          {/* Main Hero & Features */}
+          <div className="relative z-10 my-auto pt-4">
+            {/* Star/Sparkle Pill Badge */}
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900/60 border border-slate-800/80 text-indigo-300 text-xs font-semibold mb-6 w-fit">
+              <Sparkles className="h-3.5 w-3.5 text-indigo-400" />
+              <span>AI-Powered Interview Prep</span>
+            </div>
 
-            <h2 className="mt-6 text-2xl font-bold text-white sm:text-3xl md:text-4xl">
-              Welcome to AI mock interview App ✨
+            <h2 className="text-3xl lg:text-4xl font-extrabold font-outfit text-white leading-tight mb-4 tracking-tight">
+              Ace your tech interviews with <span className="bg-gradient-to-r from-indigo-300 to-purple-300 bg-clip-text text-transparent font-bold">real-time</span> feedback
             </h2>
-
-            <p className="mt-4 leading-relaxed text-white/90">
-              Prepare for Interviews online
+            
+            <p className="text-slate-300 font-inter text-sm leading-relaxed mb-10 max-w-[270px]">
+              Practice smarter with AI-generated questions, real-time evaluation, and personalized insights to help you land your dream job.
             </p>
+
+            <div className="space-y-6 font-inter max-w-[270px] relative z-20">
+              <div className="flex gap-4 items-start">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-indigo-950/80 border border-indigo-800/30 text-indigo-400 shadow-inner">
+                  <MessageSquareCode className="h-5 w-5" />
+                </div>
+                <div>
+                  <h4 className="text-sm font-bold text-white tracking-wide">Tailored AI Questioning</h4>
+                  <p className="text-xs text-slate-400 mt-1 leading-relaxed">Questions are dynamically generated based on your tech stack, experience, and resume.</p>
+                </div>
+              </div>
+              
+              <div className="flex gap-4 items-start">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-indigo-950/80 border border-indigo-800/30 text-indigo-400 shadow-inner">
+                  <Activity className="h-5 w-5" />
+                </div>
+                <div>
+                  <h4 className="text-sm font-bold text-white tracking-wide">AI Speech Evaluation</h4>
+                  <p className="text-xs text-slate-400 mt-1 leading-relaxed">Transcribe and evaluate your spoken responses to get instant, actionable feedback.</p>
+                </div>
+              </div>
+
+              <div className="flex gap-4 items-start">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-indigo-950/80 border border-indigo-800/30 text-indigo-400 shadow-inner">
+                  <BarChart2 className="h-5 w-5" />
+                </div>
+                <div>
+                  <h4 className="text-sm font-bold text-white tracking-wide">Insightful Analytics</h4>
+                  <p className="text-xs text-slate-400 mt-1 leading-relaxed">Detailed reports highlighting strengths, weaknesses, and improvement areas.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Footer inside Left Panel */}
+          <div className="relative z-10 text-xs text-slate-400 font-inter mt-8">
+            © 2026 MockIn AI. Secure authentication powered by Clerk.
           </div>
         </section>
 
-        <main
-          className="flex items-center justify-center px-8 py-8 sm:px-12 lg:col-span-7 lg:px-16 lg:py-12 xl:col-span-6"
-        >
-          <div className="max-w-xl lg:max-w-3xl flex flex-col items-center">
-            <div className="relative -mt-16 block lg:hidden text-center mb-6">
-              <h1 className="mt-2 text-2xl font-bold text-gray-900 sm:text-3xl md:text-4xl">
-                Welcome to MockIn AI
-              </h1>
-              <p className="mt-4 leading-relaxed text-gray-500">
-                Prepare for Interviews online.
+        {/* Right Form Panel */}
+        <main className="col-span-1 lg:col-span-6 flex items-center justify-center px-6 py-12 lg:px-12 bg-white">
+          <div className="w-full max-w-md flex flex-col items-center">
+            {/* Header visible only on mobile/tablet */}
+            <div className="lg:hidden text-center mb-8">
+              <div className="flex items-center justify-center gap-2 mb-3">
+                <Brain className="h-8 w-8 text-indigo-600 animate-pulse" />
+                <span className="text-3xl font-extrabold font-outfit tracking-tight text-slate-900">
+                  MockIn <span className="text-indigo-600">AI</span>
+                </span>
+              </div>
+              <p className="text-slate-500 font-inter text-sm">
+                Get started today and prepare for interviews online
               </p>
             </div>
 

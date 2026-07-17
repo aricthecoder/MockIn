@@ -9,7 +9,7 @@ const QuestionsSection = ({
   answeredQuestions = [],
   setActiveQuestionIndex
 }) => {
-  console.log("🚀 ~ file: QuestionsSection.jsx:4 ~ QuestionsSection ~ mockInterviewQuestion:", mockInterviewQuestion);
+  console.log("file: QuestionsSection.jsx:4 ~ QuestionsSection ~ mockInterviewQuestion:", mockInterviewQuestion);
   const textToSpeach=(text)=>{
     if('speechSynthesis' in window){
         const speech = new SpeechSynthesisUtterance(text);
